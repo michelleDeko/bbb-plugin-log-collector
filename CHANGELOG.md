@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-15
+
+### Added
+- Breakout rooms: their logs now go into the same download as the main
+  room. Each breakout room tab hands what it captures to the main room tab
+  it was opened from, so nothing is lost when BigBlueButton closes the
+  breakout room tab after the room ended. The archive has a folder per
+  breakout room, and the summary lists the disconnects of all rooms. A
+  download in a breakout room tab contains the main room as well. The data
+  only moves between the two browser tabs on the user's device; nothing is
+  sent to a server.
+
+### Changed
+- The privacy notice before the download mentions the breakout rooms; in a
+  breakout room tab it says that the main room is included.
+- The plugin is built against plugin SDK 1.0.0-beta.4, which BigBlueButton 4.0.8 ships. Servers
+  with SDK 1.0.0-beta.3 (BigBlueButton 4.0.0 to 4.0.7) still load it.
+
+### Fixed
+- The plugin missed BigBlueButton's notice that the user left the meeting
+  (meeting ended, removed by a moderator, moved to another breakout room,
+  logged out): it waited for a "joined" notice that BigBlueButton sends
+  before the plugin is loaded. Moving or removing a user could therefore
+  open the disconnect panel.
+- Phones: the privacy notice and the disconnect panel fit the screen. On
+  narrow phones the text ran out of the panel, and in landscape the download
+  button was below the screen and could not be reached. The buttons are now
+  large enough to tap and stay visible while the text scrolls.
+
 ## [0.1.8] - 2026-10-16
 
 ### Added

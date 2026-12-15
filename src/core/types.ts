@@ -69,6 +69,48 @@ export interface SessionMeta {
   userRole?: string;
 }
 
+/** Set on the data of a breakout room tab; either field may be unknown. */
+export interface BreakoutInfo {
+  sequence?: number;
+  parentMeetingId?: string;
+}
+
+/** Everything one tab captured, as it goes into the archive or to another tab. */
+export interface RoomSnapshot {
+  // Random id of the page the data comes from: a breakout room joined twice
+  // is two pages.
+  instanceId: string;
+  meta: SessionMeta;
+  breakout?: BreakoutInfo;
+  startedAt: string;
+  // When the data was last brought up to date.
+  updatedAt: string;
+  // A breakout room tab that was closed (or navigated away).
+  closedAt?: string;
+  logs: LogEntry[];
+  droppedLogs: number;
+  events: DisconnectEvent[];
+  stats: WebRtcStatsSample[];
+  droppedStats: number;
+  sessionEnd?: { ts: string; reason: string };
+}
+
+/** What one archive contains: a main room and the breakout rooms joined from it. */
+export interface ArchiveContent {
+  // The main room, or the exporting breakout room itself if the main room
+  // tab could not be reached.
+  root: RoomSnapshot;
+  breakouts: RoomSnapshot[];
+  // Breakout rooms left out because MAX_LINKED_ROOMS was reached.
+  droppedBreakouts: number;
+  // Exported in a breakout room tab whose main room tab did not answer.
+  mainRoomMissing: boolean;
+  // Instance id of the tab the download was made in.
+  exportedFrom: string;
+  // Exported before the tab knew its meeting (data still loading).
+  unidentified?: boolean;
+}
+
 export interface PluginSettingsShape {
   maxLogEntries?: number;
   showDisconnectPanel?: boolean;

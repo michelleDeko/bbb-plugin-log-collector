@@ -7,9 +7,10 @@
   "bbbPluginLogCollection.panel.dontShowAgain": "Don't show again",
   "bbbPluginLogCollection.consent.title": "Privacy notice - diagnostic logs",
   "bbbPluginLogCollection.consent.intro": "The ZIP file is created only on your device and contains:",
-  "bbbPluginLogCollection.consent.item1": "Technical browser logs of this session",
+  "bbbPluginLogCollection.consent.item1": "Technical browser logs of this session, including the breakout rooms you joined from it",
+  "bbbPluginLogCollection.consent.item1.breakout": "Technical browser logs of this breakout room and, while the main room tab is open, of the main room and the other breakout rooms you joined from it",
   "bbbPluginLogCollection.consent.item2": "Connection events and quality values (e.g. audio disconnects, packet loss)",
-  "bbbPluginLogCollection.consent.item3": "Browser and device information, your user and meeting ID",
+  "bbbPluginLogCollection.consent.item3": "Browser and device information, your user and meeting IDs",
   "bbbPluginLogCollection.consent.note": "Access data, IP addresses and names of other participants are removed or pseudonymized as far as possible. Nothing is transmitted automatically - you decide whether to share the file with support.",
   "bbbPluginLogCollection.consent.confirm": "Agree & download",
   "bbbPluginLogCollection.consent.cancel": "Cancel"

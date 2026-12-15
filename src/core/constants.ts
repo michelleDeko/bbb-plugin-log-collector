@@ -1,5 +1,5 @@
 export const PLUGIN_NAME = 'BbbPluginLogCollection';
-export const PLUGIN_VERSION = '0.1.8';
+export const PLUGIN_VERSION = '0.1.9';
 
 export const DEFAULT_MAX_LOG_ENTRIES = 10000;
 export const MAX_EVENT_ENTRIES = 1000;
@@ -10,6 +10,26 @@ export const MAX_EVENT_ENTRIES = 1000;
 // with more connections open at the same time.
 export const STATS_SAMPLE_INTERVAL_MS = 5_000;
 export const MAX_STATS_SAMPLES = 5000;
+
+// Breakout rooms open in a tab of their own, which BBB closes 20 s after the
+// room ended. Each breakout room tab therefore hands what it captured to the
+// main room tab it was opened from (roomLink.ts) - in memory, through
+// window.opener, never through a server.
+export const LINK_MESSAGE_TAG = 'bbb-plugin-log-collection';
+export const LINK_PROTOCOL_VERSION = 1;
+// How often a breakout room tab sends its new entries to the main room tab.
+export const LINK_FLUSH_INTERVAL_MS = 2_000;
+// A breakout room tab with nothing new still reports this often, so a main
+// room tab that was reloaded notices it and asks for its data.
+export const LINK_KEEPALIVE_MS = 10_000;
+// How long a download in a breakout room tab waits for the main room tab's
+// data before it falls back to the breakout room alone. The main room tab
+// normally answers within milliseconds.
+export const LINK_COLLECT_TIMEOUT_MS = 3_000;
+// Breakout room copies kept in the main room tab; a moderator visiting many
+// rooms would otherwise grow the memory without bound (BBB allows up to 16
+// rooms, a room joined twice counts twice). Closed rooms go first.
+export const MAX_LINKED_ROOMS = 20;
 
 // Minimum time between two disconnect panels, so a flapping connection
 // does not re-open the panel on every retry.

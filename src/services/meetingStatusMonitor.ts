@@ -16,8 +16,11 @@ interface MeetingStatusDetail {
  * connections BBB closes afterwards are not reported as disconnects.
  */
 export function installMeetingStatusMonitor(detector: DisconnectDetector): void {
-  // BBB also reports "not in the meeting" while the client is still joining.
-  let wasInMeeting = false;
+  // BBB dispatches the event only when the value changes, and the change to
+  // true happens before the plugin is even loaded: the client mounts the
+  // plugin engine inside the meeting view that this very change renders.
+  // Once the plugin runs, the user is therefore in the meeting.
+  let wasInMeeting = true;
 
   window.addEventListener(MEETING_STATUS_EVENT, (event: Event) => {
     const inMeeting = (event as CustomEvent<MeetingStatusDetail>).detail?.data?.userCurrentlyInMeeting;

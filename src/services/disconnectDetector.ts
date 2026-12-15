@@ -41,6 +41,8 @@ export class DisconnectDetector {
 
   private ended: SessionEnd | undefined;
 
+  private changes = 0;
+
   constructor(
     private events: RingBuffer<DisconnectEvent>,
     private confirmDelayMs = ALERT_CONFIRM_DELAY_MS,
@@ -58,6 +60,14 @@ export class DisconnectDetector {
     return this.ended;
   }
 
+  /**
+   * Grows whenever the event timeline changes - a new event, or earlier
+   * events re-marked as expected by a session end.
+   */
+  get revision(): number {
+    return this.changes;
+  }
+
   record(category: EventCategory, alerting: boolean, detail: string, code?: string): void {
     const event: DisconnectEvent = {
       ts: new Date().toISOString(),
@@ -71,6 +81,7 @@ export class DisconnectDetector {
       event.expected = `after the session ended: ${this.ended.reason}`;
     }
     this.events.push(event);
+    this.changes += 1;
 
     if (event.alerting) {
       this.held.push(event);
@@ -98,6 +109,7 @@ export class DisconnectDetector {
       event.expected = `the session ended: ${reason}`;
     });
     this.held = [];
+    this.changes += 1;
 
     this.record('context', false, `Session ended: ${reason} - later disconnects are expected`);
   }

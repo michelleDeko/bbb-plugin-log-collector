@@ -28,8 +28,8 @@ interface DisconnectPanelProps {
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    width: 340,
-    padding: '16px',
+    boxSizing: 'border-box',
+    padding: '16px 16px 0',
     fontSize: 14,
     lineHeight: 1.45,
     color: '#1c1c1e',
@@ -43,16 +43,24 @@ const styles: Record<string, React.CSSProperties> = {
   body: {
     margin: '0 0 12px 0',
   },
+  lastBody: {
+    margin: 0,
+  },
   list: {
     margin: '0 0 12px 0',
     paddingLeft: 20,
   },
   note: {
-    margin: '0 0 12px 0',
+    margin: 0,
     fontSize: 13,
     color: '#3c3c43',
   },
+  // Stays in view while the text above scrolls on small screens.
   buttonRow: {
+    position: 'sticky',
+    bottom: 0,
+    padding: '12px 0 16px',
+    background: '#ffffff',
     display: 'flex',
     gap: 8,
     justifyContent: 'flex-end',
@@ -90,12 +98,43 @@ const styles: Record<string, React.CSSProperties> = {
   },
 };
 
-// Inline styles cannot express :focus - a small scoped stylesheet keeps the
-// keyboard focus clearly visible on the panel buttons (WCAG 2.4.7).
-const FOCUS_CSS = `
+// Inline styles cannot express :focus or media queries. The outline keeps the
+// keyboard focus visible (WCAG 2.4.7); 44px is the touch target size of BBB's
+// own buttons. !important because the base styles are inline.
+const PANEL_CSS = `
   .bbb-log-collection-panel button:focus-visible {
     outline: 3px solid #0a5cad;
     outline-offset: 2px;
+  }
+  @media (pointer: coarse), only screen and (max-width: 479px) {
+    .bbb-log-collection-panel button {
+      min-height: 44px;
+      font-size: 16px !important;
+    }
+  }
+  @media only screen and (max-width: 479px) {
+    .bbb-log-collection-panel { font-size: 16px !important; }
+    .bbb-log-collection-panel h2 { font-size: 18px !important; }
+    .bbb-log-collection-buttons {
+      flex-direction: column;
+      flex-wrap: nowrap !important;
+    }
+    .bbb-log-collection-buttons button {
+      width: 100%;
+      margin: 0 !important;
+    }
+  }
+  /* The line shows that the text goes on behind the pinned buttons. */
+  @media only screen and (max-width: 479px), only screen and (max-height: 479px) {
+    .bbb-log-collection-buttons {
+      margin: 12px -16px 0;
+      padding: 12px 16px 16px !important;
+      border-top: 1px solid #c7c7cc;
+    }
+  }
+  /* Too low for pinned buttons, e.g. at 400% browser zoom. */
+  @media only screen and (max-height: 300px) {
+    .bbb-log-collection-buttons { position: static !important; }
   }
 `;
 
@@ -114,7 +153,8 @@ export function DisconnectPanel({
     // The consent dialog is always user-initiated, so moving focus to its
     // primary action is expected; the disconnect alert must not steal focus.
     if (mode === 'consent') {
-      primaryRef.current?.focus();
+      // Without scrolling, so a long notice still starts at its top.
+      primaryRef.current?.focus({ preventScroll: true });
     }
   }, [mode]);
 
@@ -126,14 +166,14 @@ export function DisconnectPanel({
         role="dialog"
         aria-labelledby="bbb-log-collection-consent-title"
       >
-        <style>{FOCUS_CSS}</style>
+        <style>{PANEL_CSS}</style>
         <h2 id="bbb-log-collection-consent-title" style={styles.title}>{strings.consentTitle}</h2>
         <p style={styles.body}>{strings.consentIntro}</p>
         <ul style={styles.list}>
           {strings.consentItems.map((item) => <li key={item}>{item}</li>)}
         </ul>
         <p style={styles.note}>{strings.consentNote}</p>
-        <div style={styles.buttonRow}>
+        <div className="bbb-log-collection-buttons" style={styles.buttonRow}>
           <button type="button" style={styles.secondaryButton} onClick={onClose}>
             {strings.consentCancel}
           </button>
@@ -147,10 +187,10 @@ export function DisconnectPanel({
 
   return (
     <div className="bbb-log-collection-panel" style={styles.container} role="alert">
-      <style>{FOCUS_CSS}</style>
+      <style>{PANEL_CSS}</style>
       <h2 style={styles.title}>{strings.disconnectTitle}</h2>
-      <p style={styles.body}>{strings.disconnectBody}</p>
-      <div style={styles.buttonRow}>
+      <p style={styles.lastBody}>{strings.disconnectBody}</p>
+      <div className="bbb-log-collection-buttons" style={styles.buttonRow}>
         <button type="button" style={styles.quietButton} onClick={onDontShowAgain}>
           {strings.dontShowAgain}
         </button>

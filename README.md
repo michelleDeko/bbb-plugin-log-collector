@@ -1,7 +1,7 @@
 # BBB Plugin: Log Collection
 
 > **Versions:** 0.1.x (this version) targets BigBlueButton 4.0.0-rc.5 or
-> newer (plugin SDK 1.0.0-beta.3) and additionally detects LiveKit room
+> newer (plugin SDK 1.0.0-beta.3 or newer) and additionally detects LiveKit room
 > disconnects; 0.0.x targets BigBlueButton 3.x (plugin SDK 0.0.99).
 
 A BigBlueButton HTML5 plugin that continuously captures client-side logs and
@@ -31,6 +31,15 @@ diagnose "I was disconnected from audio for no reason" reports.
   third-party server.
 - **Download anytime:** an entry *"Download diagnostic logs (ZIP)"* in the
   options dropdown (top right, next to "Leave meeting").
+- **Breakout rooms in the same archive:** BigBlueButton opens every breakout
+  room in a new tab and closes it 20 s after the room ended. The plugin in
+  that tab hands what it captures to the main room tab it was opened from
+  (every 2 s and when the tab closes), so the main room's download contains
+  all breakout rooms the user joined, each in its own folder. A download in
+  a breakout room tab asks the main room tab for its data and contains the
+  main room as well. The tabs talk through `window.opener` (BigBlueButton
+  opens breakout rooms with `window.open`), in memory only - nothing goes to
+  a server.
 - **Disconnect panel:** when a disconnect is detected, a movable panel appears
   below the toast area ("Connection lost") offering the download directly.
   The panel is debounced (max. once per 30 s) and can be disabled via plugin
@@ -72,7 +81,8 @@ with server logs.
 | `events.ndjson` | Classified connection events (JSON per line, `alerting: true` = disconnect indication, `expected` = closed by a deliberate session end) |
 | `webrtc-stats.ndjson` | Connection quality every 5 s, one JSON per WebRTC connection and sample (fields below) |
 | `session-info.json` | Browser/device info, meeting & user ID, capture window |
-| `summary.txt` | Human-readable summary incl. all detected disconnects and the worst quality values per connection |
+| `summary.txt` | Human-readable summary incl. all detected disconnects and the worst quality values per connection, for the main room and every breakout room |
+| `breakout-room-N/` | Console log, events and quality samples of breakout room N (`breakout-room-N-visit-2/` if the user joined it twice), plus a `session-info.json` with that room's capture window, meeting and user (browser and device are the same as above). Pseudonyms there carry the room (`[participant-room1-2]`, `[ip-room1-1]`), because each tab numbers its aliases on its own |
 
 Fields in `webrtc-stats.ndjson` (values over the last 5 s interval; a field
 is missing when the browser does not report it):
@@ -144,6 +154,12 @@ point a meeting at a locally served manifest.
 - Capture starts when the plugin bundle loads - log lines from the very first
   moments of the page (before plugins are initialized) are not included.
 - The buffer lives in memory: a full page reload starts a fresh capture.
+  Reloading the main room tab also drops the copies of breakout rooms that
+  were already closed; open breakout room tabs send theirs again.
+- Breakout room logs reach the main room tab only while both tabs are open
+  and share one origin (the default: BigBlueButton runs breakout rooms on the
+  main room's server). The main room tab keeps at most 20 breakout rooms;
+  closed ones go first.
 - Detection `logCode`s and message texts are taken from BBB 4.0.0-rc.5
   sources; a text-pattern fallback records disconnect-looking
   warnings/errors from other versions.

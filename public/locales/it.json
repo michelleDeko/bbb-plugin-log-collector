@@ -7,9 +7,10 @@
   "bbbPluginLogCollection.panel.dontShowAgain": "Non mostrare più",
   "bbbPluginLogCollection.consent.title": "Informativa sulla privacy - log di diagnostica",
   "bbbPluginLogCollection.consent.intro": "Il file ZIP viene creato esclusivamente sul tuo dispositivo e contiene:",
-  "bbbPluginLogCollection.consent.item1": "Log tecnici del browser di questa sessione",
+  "bbbPluginLogCollection.consent.item1": "Log tecnici del browser di questa sessione, comprese le aule separate a cui hai partecipato da qui",
+  "bbbPluginLogCollection.consent.item1.breakout": "Log tecnici del browser di questa aula separata e, finché la scheda della stanza principale è aperta, della stanza principale e delle altre aule separate a cui hai partecipato da lì",
   "bbbPluginLogCollection.consent.item2": "Eventi e valori di qualità della connessione (es. disconnessioni audio, perdita di pacchetti)",
-  "bbbPluginLogCollection.consent.item3": "Informazioni sul browser e sul dispositivo, il tuo ID utente e l'ID della riunione",
+  "bbbPluginLogCollection.consent.item3": "Informazioni sul browser e sul dispositivo, i tuoi ID utente e gli ID delle riunioni",
   "bbbPluginLogCollection.consent.note": "I dati di accesso, gli indirizzi IP e i nomi degli altri partecipanti vengono rimossi o pseudonimizzati per quanto possibile. Nulla viene trasmesso automaticamente: decidi tu se condividere il file con l'assistenza.",
   "bbbPluginLogCollection.consent.confirm": "Accetta & scarica",
   "bbbPluginLogCollection.consent.cancel": "Annulla"

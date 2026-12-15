@@ -1,10 +1,10 @@
 {
   "name": "bbb-plugin-log-collection",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "main": "./src/index.tsx",
   "dependencies": {
-    "bigbluebutton-html-plugin-sdk": "1.0.0-beta.3",
+    "bigbluebutton-html-plugin-sdk": "1.0.0-beta.4",
     "fflate": "0.8.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
