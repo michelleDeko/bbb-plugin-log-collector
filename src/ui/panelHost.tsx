@@ -14,6 +14,44 @@ import * as ReactDOM from 'react-dom/client';
 
 const PANEL_Z_INDEX = '1060';
 
+// A stylesheet because inline styles cannot hold media queries. The phone
+// query is BBB's own (hasPhoneDimentions in its breakpoints). The safe-area
+// insets matter because BBB draws under the notch (viewport-fit=cover).
+const HOST_CSS = `
+  .bbb-log-collection-host {
+    --panel-top: 140px;
+    --panel-gap: 16px;
+    position: fixed;
+    top: var(--panel-top);
+    right: calc(var(--panel-gap) + env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+    width: min(372px, calc(100vw - 2 * var(--panel-gap)));
+    max-height: calc(100vh - var(--panel-top) - var(--panel-gap));
+    max-height: calc(100dvh - var(--panel-top) - var(--panel-gap) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  @media only screen and (max-width: 479px) {
+    .bbb-log-collection-host {
+      --panel-top: 72px;
+      --panel-gap: 8px;
+      width: calc(100vw - 2 * var(--panel-gap));
+    }
+    /* The automatic panel stays below BBB's toasts, which start at 72px. */
+    .bbb-log-collection-host:has([role="alert"]) { --panel-top: 140px; }
+  }
+  @media only screen and (max-height: 479px) {
+    .bbb-log-collection-host, .bbb-log-collection-host:has([role="alert"]) {
+      --panel-top: 8px;
+      --panel-gap: 8px;
+      width: min(480px, calc(100vw - 2 * var(--panel-gap)));
+    }
+  }
+`;
+
 let container: HTMLDivElement | null = null;
 let root: ReactDOM.Root | null = null;
 
@@ -21,22 +59,19 @@ export function renderPanel(element: React.ReactElement): void {
   if (!container) {
     container = document.createElement('div');
     container.setAttribute('data-test', 'logCollectionPanel');
-    Object.assign(container.style, {
-      position: 'fixed',
-      top: '140px',
-      right: '16px',
-      width: 'min(372px, calc(100vw - 32px))',
-      zIndex: PANEL_Z_INDEX,
-      background: '#ffffff',
-      borderRadius: '8px',
-      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
-    });
+    container.className = 'bbb-log-collection-host';
+    container.style.zIndex = PANEL_Z_INDEX;
     document.body.appendChild(container);
   }
   if (!root) {
     root = ReactDOM.createRoot(container);
   }
-  root.render(element);
+  root.render(
+    <>
+      <style>{HOST_CSS}</style>
+      {element}
+    </>,
+  );
 }
 
 export function removePanel(): void {

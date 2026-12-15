@@ -1,5 +1,5 @@
 export const PLUGIN_NAME = 'BbbPluginLogCollection';
-export const PLUGIN_VERSION = '0.0.6';
+export const PLUGIN_VERSION = '0.0.7';
 
 export const DEFAULT_MAX_LOG_ENTRIES = 10000;
 export const MAX_EVENT_ENTRIES = 1000;

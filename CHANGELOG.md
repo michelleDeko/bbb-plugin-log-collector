@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-15
+
+### Fixed
+- Phones: the privacy notice and the disconnect panel fit the screen. On
+  narrow phones the text ran out of the panel, and in landscape the download
+  button was below the screen and could not be reached. The buttons are now
+  large enough to tap and stay visible while the text scrolls.
+
 ## [0.0.6] - 2026-10-16
 
 ### Added

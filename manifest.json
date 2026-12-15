@@ -1,7 +1,7 @@
 {
   "requiredSdkVersion": "~0.0.99",
   "name": "BbbPluginLogCollection",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "enabledForBreakoutRooms": true,
   "javascriptEntrypointUrl": "BbbPluginLogCollection.js",
   "localesBaseUrl": "locales",
